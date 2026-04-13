@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Focus Timer</title>
+    <meta name="description" content="A minimal Pomodoro focus timer to boost productivity with timed work and break sessions." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div class="glow"></div>
+
+      <header class="header">
+        <h1 class="logo">Pomo<span>doro</span></h1>
+      </header>
+
+      <main class="timer-container">
+        <div class="mode-tabs">
+          <button class="tab active" data-mode="focus">Focus</button>
+          <button class="tab" data-mode="break">Break</button>
+        </div>
+
+        <div class="timer-ring-wrapper">
+          <svg class="timer-ring" viewBox="0 0 260 260">
+            <circle class="ring-bg" cx="130" cy="130" r="120" />
+            <circle class="ring-progress" cx="130" cy="130" r="120" />
+          </svg>
+          <div class="timer-display">
+            <span id="minutes">25</span>
+            <span class="colon">:</span>
+            <span id="seconds">00</span>
+          </div>
+          <p class="session-label" id="session-label">Time to focus</p>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-reset" id="btn-reset" aria-label="Reset timer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+          <button class="btn btn-play" id="btn-play" aria-label="Start timer">
+            <svg id="icon-play" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <polygon points="6,3 20,12 6,21" />
+            </svg>
+            <svg id="icon-pause" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="display:none">
+              <rect x="5" y="3" width="5" height="18" rx="1" />
+              <rect x="14" y="3" width="5" height="18" rx="1" />
+            </svg>
+          </button>
+          <button class="btn btn-skip" id="btn-skip" aria-label="Skip to next session">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5,4 15,12 5,20" fill="currentColor" />
+              <line x1="19" y1="5" x2="19" y2="19" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="session-counter">
+          <span id="session-count">0</span> sessions completed
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>Built with focus & discipline.</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
